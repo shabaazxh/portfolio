@@ -285,8 +285,7 @@
                 <h3> Exploiting Seperability </h3>
                   <p> Gaussian filters are separable, meaning that instead of 
                     applying the 2D convolution directly, 
-                    we can split the blurring process into two passes 
-                    \cite{james_2004_chapter}. 
+                    we can split the blurring process into two passes. 
                     The 1D Gaussian function used to compute the weights 
                     is given by the following formula:
     
@@ -299,7 +298,7 @@
                     and sent to the GPU using a uniform buffer. 
                     While pre-computing the weights and defining them 
                     in the fragment shader is more performant 
-                    (as transferring data from the CPU to the GPU is slower) \cite{bickford_2020_vk_mini_path_tracer}, 
+                    (as transferring data from the CPU to the GPU is slower), 
                     we only incur this cost once since the data remains constant across frames. 
                     This approach provides the flexibility to experiment with different 
                     kernel sizes and $\sigma$ values. 
