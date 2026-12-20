@@ -85,7 +85,7 @@ img
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     grid-gap: 20px;
-    padding: 0 15px;
+    /* padding: 0 15px; */
 }
 
 .card
@@ -101,9 +101,10 @@ img
 
 .card img
 {
+    display: block;
     object-fit: cover;
     width: 100%;
-    height: 100%;
+    height: 200px;
 }
 
 .card h2
