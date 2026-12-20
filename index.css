@@ -79,10 +79,11 @@ img
 
 .cards
 {
+    width: 100%;
     max-width: 800px; /* old layout: max-width: 700px */
     margin: 1em auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* old layout: 230px */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     grid-gap: 20px;
 }
 
@@ -91,6 +92,7 @@ img
     border: 1px solid #999; 
     border-radius: .5rem;
     display: grid;
+    min-width: 0;
     grid-template-rows: max-content 200px 1fr;
     box-shadow: 0 5px 5px -5px rgba(1,19,53,.2), 0 10px 10px -5px rgba(1,19,53,.2), 0 20px 20px -5px rgba(1,19,53,.2), 0 40px 40px -5px rgba(1,19,53,.2);
 }
