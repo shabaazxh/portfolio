@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bachelors_project.css">
+    <title>Bachelors Thesis</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html"><h2>sh</h2></a></div>
+        <ul>
+            <li> <a href="https://github.com/shabaazxh">GitHub</a></li>
+            <li> <a href="https://www.youtube.com/@ASH-fk7wl">YouTube</a></li>
+            <li> <a href="photography.html">Photography</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1> Examining the different Ambient Occlusion techniques used in Real-time Rendering </h1>
+            </div>  
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2> Summary </h2>
+                <p>
+                    In this report we examine the different screens-space ambient occlusion (SSAO) methods most used 
+                    in Real-time rendering applications. The aim is to compare the candidate methods used for ambient 
+                    occlusion (AO) and evaluate their strengths and weaknesses to conclude which one among the most 
+                    used methods is superior. The criterion for a superior method is one that offers both performance and 
+                    visual fidelity where we consider a method performant if it computes ≤ 3ms. The candidate AO 
+                    methods are tested under a quality and performance configuration with the aim of matching a ray
+                    traced reference under both configurations by adjusting their relevant parameters. Performance 
+                    metrics for each AO method for both configurations are captured at 1080p using Nvidia Nsight 
+                    Graphics. We capture a wide shot of a scene for each method and note the performance metrics and 
+                    visual-fidelity under both quality and performance configurations. This report further evaluates the 
+                    performance configuration by measuring performance and visual-output using a close-up of scene 
+                    objects as the methods in their performance configurations, due to lower sample count can produce 
+                    visible artifacting and noise. This report uncovers that Mittring, 2007 <a href="#ref-Mittring">[1]</a> AO, while it computes faster 
+                    than HBAO in both performance configuration tests, computing in 1.34ms compared to 3.16ms for 
+                    HBAO in our wide-shot test and computing in 1.45ms for the close-up test compared to 3.16ms for 
+                    HBAO; the method produces an unpleasing visual result with much self-occlusion, attributed to the 
+                    methods use of a sphere for sampling, producing a result far from realistic AO thus failing to match 
+                    the ray-traced reference. HBAO proved to be a very competitive candidate for the superior method, 
+                    producing a visual result that came close to matching the ray traced reference. However, the visual 
+                    fidelity produced came at a performance cost, which saw slower compute times in both the 
+                    performance and quality configuration tests, computing in 3.16ms for both the performance 
+                    configuration wide-shot and close-up test, and computing in 30.02ms for the quality configuration 
+                    test. Alchemy AO produced a visual result that closely matched the output of HBAO, and the ray 
+                    traced reference thus we compared the results of HBAO to Alchemy AO under the same test 
+                    configurations and saw Alchemy AO compute in 1.10ms and 1.17ms for the performance 
+                    configuration wide shot and close-up test respectively and computed in 5.88ms under the quality 
+                    configuration test. The results we obtained from the testing uncovered that the Alchemy AO method 
+                    could produce a visually pleasing result that closely matched our ray traced reference while 
+                    maintaining acceptable compute times under both performance and quality configuration tests. The 
+                    performance seen in our test for Alchemy AO under the quality configuration made it evident that the 
+                    AO method scales well with higher samples and sampling radius to produce a high-quality output. 
+                    The results we obtained from testing the candidate AO methods uncovered that the Alchemy AO 
+                    method is superior among the other candidate methods, offering superior performance and visual 
+                    fidelity in both test configurations. 
+                </p>
+                <p> The full thesis can be read below, covering: background research, methodology, implementation, testing, and results.</p>
+
+                <iframe src="media/bachelors-thesis-project/Bachelors Thesis.pdf" width="100%" height="650px"></iframe>
+                <p class="source-code"> Source code available on&nbsp;<a href="https://github.com/shabaazxh/Real-Time-Ambient-Occlusion">GitHub</a>.</p>
+            </div>
+        </section>
+        
+        <div class="references">
+            <h2> References </h2>
+            <ol>
+
+                <li>
+                    <p id="ref-Mittring">
+                        Mittring, M. (2007). Advanced Real-Time Rendering in 3D Graphics and Games Course -SIGGRAPH 
+                        2007 Finding Next Gen -CryEngine 2. [online] Available at: https://developer.amd.com/word
+                        press/media/2012/10/Chapter8-Mittring-Finding_NextGen_CryEngine2.pdf 
+                    </p>
+                </li>
+            </ol>
+        </div>
+
+
+    </main>
+
+
+</body>
+</html>

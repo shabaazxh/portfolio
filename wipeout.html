@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="media/logo.ico">
+    <link rel="stylesheet" href="wipeout.css">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <title>Wipeout Game Engine</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html"><h2>sh</h2></a></div>
+        <ul>
+            <li> <a href="https://github.com/shabaazxh">GitHub</a></li>
+            <li> <a href="https://www.youtube.com/@ASH-fk7wl">YouTube</a></li>
+            <li> <a href="photography.html">Photography</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1> Wipeout Game Engine </h1>
+            </div>  
+        </section>
+
+        <section id="main">
+            <div class="graphics-rendering-intro">
+                <h1> Graphics & Rendering </h1>
+                <p> The Wipeout game engine was developed by myself and a small team of 
+                    students at the University of Leeds with the intent
+                    to make the development of platforming games more accessible 
+                    and easier. While I worked on various aspects of the engine,
+                    I primarily worked on developing the game-engines' renderer. 
+                    We established early-on that we wanted graphics that had 
+                    elements of photo-realism (under the constraints of real-time 
+                    rendering) while being easy to adjust to create
+                    unique and interesting visual styles. 
+                    To achieve this, I implemented: Physically-based shading (GGX), 
+                    Screen-Space Reflections (SSR), Screen-space Ambient Occlusion (HBAO), Volumetric Fog, Image-Based lighting (irradiance + specular), Cascaded Shadow-maps, and post-processing (brightness, contrast, saturation). </p>
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Wipeout Engine Renderer </h2>
+                <img src="media/wipeout/renderer.PNG">
+                <p> The diagram displays the rendering pipelines used in the Wipeout engine.
+                    Pipelines are organized as a series of rendering passes. Arrows indicate the order
+                    of execution, starting from shadow map generation to geometry drawing, lighting, screen-space effects,
+                    post-processing, and finally, compositing. The diagram provides a high-level overview of how the engines renderer constructs the final frame.
+                </p>
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Forward Rendering </h2>
+                <p> The engine uses a forward renderer with a depth-prepass. During the depth-prepass, the scene is rendered to populate the depth
+                    buffer without shading. When shading, the populated depth buffer allows the GPU to efficiently reject fragments that won't appear in the final frame before running expensive fragment shading. 
+                    This optimization reduces overdraw and avoids uncessary expensive fragment shader executions, improving rendering performance.
+                </p>
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Physically Based Shading </h2>
+                <p> The engine uses the <a href="#ref-cook">(Cook and Torrance, 1982)</a>  microfacet BRDF model:
+
+                    \[
+                        BRDF(l,v,h) =
+                        \frac{D(h)F(l,h)G(l,v,h)}
+                        {4(n\cdot l)(n\cdot v)}
+                    \]
+
+                Where $D$ is the normal distribution function (NDF), $F$ is the reflectance function
+                and $G$ is the geometry (or shadow-making) function. More specifically, the renderer uses
+                the GGX model for both the $D$ and $G$ terms <a href="#ref-trowbridge">(Trowbridge and Reitz, 1975)</a>, and applies
+                the Fresnel-Schlick approximation <a href="#ref-schlick">(Schlick, 1994)</a> for the reflectance function.
+                </p>
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Screen-space Reflections</h2>
+                <p> Screen-space reflections (SSR) is real-time rendering technique used to render
+                    dynamic reflections using screen-space data: shaded scene, positions, and normals. 
+                    Screen-space position and normal data can be obtained from the g-buffer or reconstructed in the shader using
+                    the depth-buffer which was the approach taken in this implementation. The implementation
+                    was based on learnings from the 'Efficient GPU Screen-space Ray Tracing'</i>  (<a href="#ref-mcguire2014">McGuire and Mara, 2014</a>).
+                </p>
+                <img src="media/wipeout/ssr.png" alt="">
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Screen-space Ambient Occlusion (SSAO)</h2>
+                <p> SSAO is a technique that aims to approximate ambient occlusion; a component of indirect lighting. 
+                    It enhances shading and the pereception of depth by darkening areas where ambient light
+                    is less likely to reach, such as crevices, corners and intersections 
+                    between surfaces. As a screen-space technique,
+                    it relies on screen-space data such as positions and normals. 
+                    After reading the extensive research and various approaches to SSAO,
+                    I decided on implementing Horizon-Based Ambient Occlusion (HBAO) (<a href="#ref-bavoil2008">Bavoil, Sainz and Dimitrov, 2008</a>) 
+                    with a tweakable intensity parameter to provide artistic control over the style, while those seeking a more realistic result 
+                    can leave the parameter.
+                </p>
+                <img src="media/wipeout/SSAO_HBAO.PNG" alt="">
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Skybox</h2>
+                <p>A skybox is a large cube that surrounds the scene, creating the illusion 
+                    that the world the player is in is much larger. Each face of the cube 
+                    contains an image, which together form a cubemap. In Vulkan, a texture is created with the 
+                    VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT flag enabled, allowing it to be used as a cubemap. 
+                    The cubemap is passed to the shader and bound as a samplerCube. The cubes position vertex data 
+                    is used to sample the skybox in the fragment shader. 
+                </p>
+
+            <img src="media/wipeout/skybox.webp" alt="">
+
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Image-Based Lighting (IBL)</h2>
+                <p>The engine used a constant ambient term to account for global illumination however,
+                    this produced subpar results, giving indirectly lit objects flat shading. To improve indirect lighting,
+                    Image-based lighting was implemented based on learnings from (<a href="ref-joey2020">Joey De Vries, 2020</a>). IBL is a real-time technique
+                    used to approximate global illumination by capturing incoming light from a surrouding light source, typically a
+                    HDR environment map. The environment map can be preprocessed to approximate both diffuse and specular indirect lighting.
+                </p>
+                <figure class="comparison-img">
+                    <img src="media/wipeout/WithoutIBL.PNG" alt="">
+                    <img src="media/wipeout/WithIBL.PNG" alt="">
+
+                    <figcaption>
+                        (Left) Without IBL.
+                        (Right) With IBL.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 
+        
+            WITH CSM, you split the view frustum into cascades 
+            for each cascade, you will have a 2k res shadow map but each cascade
+            will compute a "light-space bounds" which determines how much of the 
+            scene it will store in the depth map for its cascade. for cascade 0,
+            it will store nearby closer object details, whereas cascade 3, will be 
+            covering more of the scene and its object thus have a lower resolution
+            shadow map detail. 
+        
+        -->
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Shadows</h2>
+                <h3> Shadow-mapping </h3>
+                <p>
+                    Shadow mapping is a technique used to simulate shadows which are cast on surfaces when there is an occluder
+                    between the light and the object. The world is rendered from the lights 
+                    point-of-view and the depth values of the scene from the lights perspective are stored in a texture known as the shadow-map. 
+                    The texture is passed to the shading pass along with the lights view-transform matrix, commonly referred to as 
+                    the <i>light-space matrix</i>. For each fragment we shade, we: transform the position into light-space using the light-space matrix,
+                    perspective-divide, and transform to the shadow-maps texture-space. The shadow-map is sampled
+                    to obtain a depth value. The fragments depth (Z) is then compared against the depth retrieved from the shadow map. If the fragments depth 
+                    is greater than the stored depth, the fragment is in shadow.
+                </p>
+
+                <figure class="comparison-img">
+                    <img src="media/wipeout/no_shadows.PNG" alt="">
+                    <img src="media/wipeout/shadows.PNG" alt="">
+
+                    <figcaption>
+                        (Left) Without shadows.
+                        (Right) With shadows.
+                    </figcaption>
+                </figure>
+
+                <h3> PCF </h3>
+                To improve the quality of the shadows, the shadows can be filtered to produce soft-shaodws. The shadow map 
+                is specified as a sampler2DShadow descriptor. This enables us to utilize GLSLs textureProj function, which, when combined
+                with a bilinear sampler allows us to perform hardware-accelerated 2x2 bilinear filtering. The filtering 
+                techniques produces softer shadows and reduces stair-case aliasing.
+
+                <figure class="comparison-img">
+                    <img src="media/wipeout/shadow_map_no_pcf.PNG" alt="">
+                    <img src="media/wipeout/shadow_map_pcf.PNG" alt="">
+
+                    <figcaption>
+                        (Left) No hardware-accelerated 2×2 PCF.
+                        (Right) Hardware-accelerated 2×2 PCF.
+                    </figcaption>
+                </figure>
+
+                <h3> Cascaded Shadow Maps </h3>
+
+                <p> We wanted to support large platforming levels however, 
+                    a single shadow-map covering a large scene produced low-quality, pixelated
+                    shadows with stair-stepped edges. This is a result of low texel density where a finite shadow-map 
+                    resolution covers a large world-space area. To address this issue, I implemented Cascaded Shadow Maps (CSM) based on learnings
+                    from (<a href="#ref-gpugems32007">Fan Zhang, 2007</a>) and <a href="#ref-willems2017">(Willems, 2017)</a>.
+                    
+                </p>
+                <p>
+                    CSM works by splitting the view frustum into N sections known as <i>cascades</i>. Each cascade has it's 
+                    own shadow-map and calculates it's own light-space bounds to determine how much of the world-space region
+                    it will cover. The nearest cascade (Cascade 0) covers the region closest to the  camera's view, providing high texel density which produces
+                    higher quality shadows around the player. Cascades further away from the player cover a wider area of the world. 
+                </p>
+                <p>
+                    While uniform splitting can be used 
+                    to distribute the cascades, the approach I took was based on 
+                    (<a href="#ref-gpugems32007">Fan Zhang, 2007</a>) which
+                    combined logarithmic and uniform splitting. 
+                    This ensures that cascade splits closer to the player 
+                    produce higher-resolution shadows before 
+                    losing resolution, preventing abrupt changes in 
+                    shadow quality close to the player. 
+                </p>
+                <figure class="comparison-img">
+                    <img src="media/wipeout/BeforeCSM.png" alt="">
+                    <img src="media/wipeout/AfterCSM.png" alt="">
+
+                    <figcaption>
+                        (Left) Without CSM.
+                        (Right) With CSM.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Bloom</h2>
+                <p>
+                    To implement the bloom effect into the renderer, 
+                    bright spots were rendered into a RGBA16F HDR texture. Using a HDR texture 
+                    allows us to store bright areas which exceed a luminance of 1. The texture is passed
+                    to another pass which applies a Gaussian blur which creates a halo like shape around 
+                    the bright spots, resulting in the bloom effect.  
+                </p>
+
+                <p> Gaussain blur can be implemented by applying a $N \times N$ kernel over the image 
+                    and averaging the results the precomputed weights. The weights can be computed as:
+                    \[
+                        G(x, y) = \frac{1}{2\pi\sigma^2}
+                        \exp \left(
+                        -\frac{x^2 + y^2}{2\sigma^2}
+                        \right)
+                    \]
+
+                    However, this would be incredibly inefficient and costly. 
+                    If we have a 22x22 kernel and an image with a 1280x720 resolution, 
+                    that would be  $ \approx $ 446M texture fetches. 
+                </p>
+
+                <h3> Exploiting Seperability </h3>
+                  <p> Gaussian filters are separable, meaning that instead of 
+                    applying the 2D convolution directly, 
+                    we can split the blurring process into two passes 
+                    \cite{james_2004_chapter}. 
+                    The 1D Gaussian function used to compute the weights 
+                    is given by the following formula:
+    
+                    \[
+                        G(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp \left( -\frac{x^2}{2\sigma^2} \right) 
+                    \]
+                </p>
+
+                <p> The Gaussian weights are computed on the CPU in C++
+                    and sent to the GPU using a uniform buffer. 
+                    While pre-computing the weights and defining them 
+                    in the fragment shader is more performant 
+                    (as transferring data from the CPU to the GPU is slower) \cite{bickford_2020_vk_mini_path_tracer}, 
+                    we only incur this cost once since the data remains constant across frames. 
+                    This approach provides the flexibility to experiment with different 
+                    kernel sizes and $\sigma$ values. 
+                    Once the desired blur settings have been found, 
+                    the computed weights can be defined in the fragment shader 
+                    when using the renderer in production.
+                </p>
+
+                <p>
+                    The first pass will blur the texture horizontally, 
+                    and the second pass will take the horizontally 
+                    blurred texture and blur it vertically, completing the blur. 
+                    This significantly reduces the compute cost of the Gaussian 
+                    blur from the naive implementation which was 
+                    $O((\text{width} \cdot \text{height}) \cdot N^2) 
+                    = O(N^2)$ to $O(2\times N) = O(n)$.
+                </p>
+
+                <figure class="">
+                    <img src="media/wipeout/Bloom_process.jpg" alt="">
+
+                    <figcaption>
+                        (Left) Brightness texture.
+                        (Middle) Horizon blur.
+                        (Right) Vertical blur.
+                    </figcaption>
+                </figure>
+
+                <h3> Further Optimizing </h3>
+                    <p> 
+                        Exploiting GPU hardware bilinear filtering can
+                        reduce a \(43 \times 43\) Gaussian filter to 
+                        just 22 taps. The optimization works in the following way: 
+                        one texture fetch is used for the current pixel, 
+                        and the remaining \(N - 1\) taps (\(43 - 1 = 42\)) 
+                        are halved due to bilinear interpolation. 
+                        This results in \(\frac{42}{2} = 21\) additional taps, 
+                        for a total of \(21 + 1 = 22\).
+                    </p>
+
+                <figure class="comparison-img">
+                    <img src="media/wipeout/NoBloom.JPG" alt="">
+                    <img src="media/wipeout/Bloom.JPG" alt="">
+
+                    <figcaption>
+                        (Left) Without Bloom.
+                        (Right) With Bloom.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Volumetric Fog</h2>
+                <p>
+                    While the renderer could produce great materials because of PBR, SSAO, SSR, and IBL,
+                    the renderer lacked any atmospheric effects. To add some atmosphere to the engine, 
+                    I implemented volumetric fog. The algorithm is implemented using ray-marching. The fog density 
+                    is a user-defined constant. The ray starts at the camera position and steps toward the current fragment 
+                    position up to a user-defined maximum distance. At each step, we accumulate transmittance using Beer's law 
+                    $ f = e^{-dz} $. The total light scattered by the fog is also accumulated at each step as 
+                    $C_{fog} = C_{fog} + L \cdot \rho \cdot \Delta_s$ where $L$ is the light colour, $P$ is the density, and 
+                    \Delta_s the step size. While this provides atmospheric fog, we can extend this by introducing a visibility term 𝑉 ∈ 0,1. This accounts for whether a
+                    particular fog volume is in shadow or directly lit. At each step, the
+                    position is transformed to light-space to sample the shadow map
+                    to see if the fragment is occluded. The light contribution becomes
+                    $C_{fog} = C_{fog} + L \cdot \rho \cdot \Delta s \cdot V$
+                </p>
+                <img src="media/wipeout/DayLightVolumetric.webp" alt="">
+            </div>
+
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Post-Processing</h2>
+                <p> To provide more artistic control over the games appearance, 
+                    I implemented: brightness, contrast, saturation sliders, and 
+                    popular tonemapping approaches such as: ACES, Reinhard and Uncharted 2.
+                </p>
+            </div>
+
+            <img src="media/wipeout/post_processing_showcase.gif" alt="">
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Global Illumination (Experimental)</h2>
+                <p> While IBL considerably enhanced the image-quality, the engine still lacked a true 
+                    global illumination system that could could reflect light from nearby surfaces. With less than a week remaining for the project,
+                    I had a small window of opportunity to experiment with possible indirect lighting solutions. 
+                </p>
+
+                <h3> Screen-space Global Illumination (SSGI)</h3>
+                <p>After implementing SSAO and SSR, SSGI felt like the natural first step to finding a potential indirect solution. The approach worked by ray-marching in screen-space, much like the SSR implementation.
+                    A cosine-weighted hemisphere was used to pick a random direction. 
+                </p>
+                <img src="media/wipeout/ssgi.webp" alt="">
+                <p> While this method looked promising, due to its stochastic nature, it was difficult to reduce the noise within the image 
+                    while meeting performance requirements. A potential route to improve performance could have been to perform the ray-marching at a lower-resolution 
+                    and upscale the result. However, due to time-constraints, I was not able to experiment with this.
+            
+            
+                <h3> Reflective Shadow-maps </h3>
+                <p> Another method I was experimented with for GI was Reflective Shadow maps. </p>
+                    
+                <img src="media/wipeout/reflectiveshadowmap.webp" alt="">
+                <p>While this method appeared promising, the team found it difficult to tune 
+                    to achieve their desired results, and ultimately found it frustrating as 
+                    it looked okay and sometimes appeared "odd" and hurt overall image-quality rather than enhancing.
+                    As a result, we as a team decided to remove it and keep IBL as the engines global illumination system.
+                </p>
+                </div>
+
+            
+        </section>
+
+        <div class="references">
+            <h2> References </h2>
+            <ol>
+                <li>
+                    <p id="ref-mcguire2014">
+                        McGuire, M. and Mara, M. (2014). 
+                        Efficient GPU screen-space ray tracing. 
+                        Journal of Computer Graphics Techniques (JCGT), [online] 3, pp.73–85. 
+                        Available at: <a href="">http://jcgt.org/published/0003/04/04/</a>.
+                    </p>
+                </li>
+                
+                <li>
+                    <p id="ref-bavoil2008">
+                        Bavoil, L., Sainz, M. and Dimitrov, R. (2008). 
+                        Image-space horizon-based ambient occlusion. 
+                        [online] Los Angeles, California: 
+                        Association for Computing Machinery. 
+                        Available at: <a href="">doi:10.1145/1401032.1401061</a>.
+                    </p>
+                </li>
+
+                
+                <li>
+                    <p id="ref-joey2020">
+                        Joey De Vries (2020). 
+                        Learn OpenGL: Learn modern OpenGL graphics programming in a step-by-step fashion. 
+                        Kendall & Welling.
+                        Available at: <a href="https://learnopengl.com/">https://learnopengl.com/</a>.
+                    </p>
+                </li>
+
+                <li>
+                    <p id="ref-gpugems32007">
+                        Fan Zhang, The Chinese University of Hong Kong, et al. 
+                        “Chapter 10. Parallel-Split Shadow Maps on Programmable GPUs.”
+                        NVIDIA Developer, 2 Aug. 2007
+                        Available at: <a href="developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus">developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus</a>.
+                    </p>
+                </li>
+
+                <li>
+                    <p id="ref-willems2017">
+                        Sascha Willems. 
+                        shadowmappingcascade
+                        2017
+                        Available at: 
+                        <a href="https://github.com/SaschaWillems/Vulkan/blob/master/examples/shadowmappingcascade">
+                                https://github.com/SaschaWillems/Vulkan/blob/master/examples/shadowmappingcascade                   
+                        </a>
+                </li>
+
+                <li>
+                    <p id="ref-schlick">
+                        Schlick, C. (1994). 
+                        An inexpensive BRDF model for physically-based rendering.
+                        Computer Graphics Forum, [online] 13, pp.233–246.
+                        Available at: <a href="doi:https://doi.org/10.1111/1467-8659.1330233">doi:https://doi.org/10.1111/1467-8659.1330233.</a>.
+                    </p>
+                </li>
+
+                <li>
+                    <p id="ref-cook">
+                        Cook, L. and Torrance, E. (1982). 
+                        A reflectance model for computer graphics.
+                        ACM Trans. Graph., [online] 1, pp.7–24.
+                        Available at: <a href=" doi:10.1145/357290.357293."> doi:10.1145/357290.357293.</a>.
+                    </p>
+                </li>
+
+
+                <li>
+                    <p id="ref-trowbridge">
+                        Trowbridge, T.S. and Reitz, K.P. (1975).
+                        Average irregularity representation of a rough surface for ray reflection
+                        J. Opt. Soc. Am., [online] 65, pp.531–536. 
+                        Available at: <a href="doi:10.1364/JOSA.65.000531.">doi:10.1364/JOSA.65.000531.</a>.
+                    </p>
+                </li>
+
+            </ol>
+        </div>
+
+
+         
+        
+
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="media/logo.ico">
+    <link rel="stylesheet" href="path-tracer.css">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <title>Path-Tracer</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html"><h2>sh</h2></a></div>
+        <ul>
+            <li> <a href="https://github.com/shabaazxh">GitHub</a></li>
+            <li> <a href="https://www.youtube.com/@ASH-fk7wl">YouTube</a></li>
+            <li> <a href="photography.html">Photography</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1> Path-Tracer (CPU) </h1>
+            </div>  
+        </section>
+
+        <section id="main">
+            <div class="graphics-rendering-intro">
+                <h1> The importance of importance sampling </h1>
+                <p> 
+                    This path-tracer was built alongside my masters project which focused on ReSTIR to demonstrate the visual and performance impact
+                    of importance sampling.
+                </p>
+            </div>
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2>Importance Sampling</h2>
+                <p> The accuracy of the Monte Carlo estimator depends heavily on the choice of the PDF
+                    $p(x)$ and how well it matches the integrand $f(x)$. In the ideal case, if $f(x)/p(x)$ is
+                    constant for all $x ∈ Ω$, then a single sample would be sufficient to compute the integral
+                    exactly, since the variance of the estimator would be zero. However, constructing such a
+                    PDF can be impossible and in the case of the rendering equation it is generally
+                    impractical, as it requires knowing the values of $f(x)$ in advance which is the function
+                    we are trying to integrate 
+                </p>
+
+                <p>
+                    To reduce the variance of the estimator, we use importance sampling. Importance
+                    sampling attempts to reduce variance by choosing a sampling distribution that more
+                    closely resembles the shape of the integrand. While directly constructing a PDF
+                    proportional to f(x) is infeasible, we can exploit characteristics of the integrand to
+                    derive a PDF which guides the sampling strategy. For example, from the rendering
+                    equation we know that certain directions contribute more to the integral than others.
+                    An example of such case is Lambert’s cosine term $ωi · n$ in the rendering equation. This
+                    indicates that incoming light directions closer to the surface normal contribute more to
+                    the outgoing radiance. For diffuse surfaces, this insight allows us to derive a sampling
+                    strategy where sample directions are distributed with a density proportional to the
+                    cosine of the angle with surface normal. Such a sampling strategy is called
+                    cosine-weighted hemisphere sampling Pharr <a href="#ref-pharr">[1]</a>. This concentrates the samples in more
+                    important directions, reducing both the variance of the estimator and visible noise in
+                    the image.
+                </p>
+
+
+                <p>
+                    In practice, a single sampling strategy may not perfectly match the integrand across all
+                    parts of the domain. In the context of rendering, this is the case. For example,
+                    $fr(x,ωi,ωo)$ and $Li(x,ωi)$ from the rendering equation inform us of other important
+                    sampling directions. It is clear that utilizing several importance sampling strategies can
+                    be beneficial to reduce variance and noise. As a result, a combination of importance
+                    sampling strategies is used to better match the integrand across the domain. This is
+                    known as Multiple Importance Sampling (MIS) Veach and Guibas <a href="#ref-veach">[2]</a>. While
+                    importance sampling can effectively reduce variance, it requires exploiting priori
+                    knowledge of the integrand. Tablot <a href="#ref-veach">[3]</a> addresses this limitation with Resampled Importance Sampling (RIS)
+                </p>
+
+
+                <figure class="comparison-img">
+                    <img src="media/path-tracer/1spp_uniform_sampling.PNG" alt="">
+                    <img src="media/path-tracer/1spp_cosineweightedhemisphere_sampling.PNG" alt="">
+
+                    <figcaption>
+                        Path traced images with 1 sample per-pixel (spp). Left: Uniform sampling
+                        results in noisy output. Right: Importance sampling with cosine-weighted hemisphere
+                        sampling reduces noise.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <div class="references">
+            <h2> References </h2>
+            <ol>
+                <li>
+                    <p id="ref-pharr">
+                        M. Pharr, W. Jakob, and G. Humphreys. 
+                        Physically Based Rendering, fourth edition. MIT Press, 03 2023.
+                    </p>
+                </li>
+                
+                <li>
+                    <p id="ref-veach">
+                        E. Veach and L. J. Guibas. Optimally combining sampling techniques for monte
+                        carlo rendering. In Proceedings of the 22nd annual conference on Computer
+                        graphics and interactive techniques, pages 419–428, 1995.
+                    </p>
+                </li>
+
+                
+                <li>
+                    <p id="ref-tablot">
+                        J. F. Talbot. Importance resampling for global illumination. Brigham Young
+                        University, 2005.
+                    </p>
+                </li>
+            </ol>
+        </div>
+    </main>
+</body>
+</html>

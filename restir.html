@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="media/logo.ico">
+    <link rel="stylesheet" href="restir.css">
+    <title>ReSTIR</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html"><h2>sh</h2></a></div>
+        <ul>
+            <li> <a href="https://github.com/shabaazxh">GitHub</a></li>
+            <li> <a href="https://www.youtube.com/@ASH-fk7wl">YouTube</a></li>
+            <li> <a href="photography.html">Photography</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1> Evaluating Reservoir-based Spatio-Temporal Importance Resampling for Real-Time Rendering </h1>
+            </div>  
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+                <h2> Summary </h2>
+                <p>
+                    Simulating light transport through Monte Carlo integration with many light sources has
+                    historically been computationally expensive, often requiring either complex data
+                    structures Paquette et al. <a href="#ref-Paquette">[1]</a> , Walter et al. <a href="#ref-Walter">[2]</a> to efficiently select a subset of
+                    important lights or statistical strategies that approximate contributions at the cost of
+                    introducing bias Ward et al. <a href="#ref-Ward">[3]</a>. While effective, these data structures are difficult to
+                    manage, their memory usage grows with the number of lights, and updating such data
+                    structures can be difficult in a real-time setting Moreau et al. <a href="#ref-Moreau">[4]</a>. In addition to the
+                    computational cost, inefficient strategies for selecting important light sources result in
+                    high variance, which manifests as noise in the image, requiring a large number of
+                    samples to reduce, further increasing the computational cost.
+                    In this thesis, we explore the Reservoir-based SpatioTemporal Importance Resampling
+                    (ReSTIR) Bitterli et al. <a href="#ref-Bitterli">[5]</a> algorithm which efficiently handles many light sources in
+                    real-time while maintaining a constant memory footprint and avoiding the need for
+                    complex data structures. ReSTIR is based on Resampled Importance Sampling (RIS)
+                    Talbot <a href="#ref-Talbot">[6]</a> streamed using Weighted Reservoir Sampling Chao <a href="#ref-CHAO">[7]</a> to produce a
+                    reservoir storing an important sample per-pixel. Reservoirs are reused spatially and
+                    temporally to filter samples, producing a reservoir that holds an important sample for
+                    the current pixel, thereby reducing variance. We evaluate both the biased and unbiased
+                    variants of ReSTIR, comparing their image quality and performance to demonstrate the
+                    trade-offs between the two algorithms. We show that the biased algorithm introduces
+                    darkening artifacts around object edges, which diminishes specular highlights and light
+                    contribution, whereas the unbiased algorithm produces higher quality results and
+                    preserves these details. However, while the unbiased algorithm produces a superior
+                    image, it incurs a significant overhead. The biased algorithm, while producing a lower
+                    quality image, it is computationally cheaper and effectively reduces noise, making it a
+                    well-suited and desirable option for real-time applications.
+                </p>
+                <figure class="comparison-img">
+                    <img src="media/restir/no_restir.png" alt="">
+                    <img src="media/restir/unbiased_restir.png" alt="">
+
+                    <figcaption>
+                        (Left) Resampled Importance Sampling using Weighted-Reservoir Sampling.
+                        (Right) ReSTIR Unbiased (Candidates M: 32, Spatial Radius: 30).
+                    </figcaption>
+                </figure>
+                <p> The full thesis can be read below, covering: background research, methodology, implementation, testing, and results.</p>
+
+                <iframe src="media/masters-thesis-project/Masters Thesis.pdf" width="100%" height="650px"></iframe>
+                <p class="source-code"> Source code available on&nbsp;<a href="https://github.com/shabaazxh/ReSTIR-DI">GitHub</a>.</p>
+            </div>
+        </section>
+        
+        <div class="references">
+            <h2> References </h2>
+            <ol>
+                <li>
+                    <p id="ref-Paquette">
+                        E. Paquette, P. Poulin, and G. Drettakis. A light hierarchy for fast rendering of
+                        scenes with many lights. In Computer Graphics Forum, volume 17, pages 63–74.
+                        Wiley Online Library, 1998
+                    </p>
+                </li>
+                
+                <li>
+                    <p id="ref-Walter">
+                        B. Walter, S. Fernandez, A. Arbree, K. Bala, M. Donikian, and D. P. Greenberg.
+                        Lightcuts: a scalable approach to illumination. In ACM SIGGRAPH 2005 Papers,
+                        pages 1098–1107. 2005
+                    </p>
+                </li>
+   
+                <li>
+                    <p id="ref-Ward">
+                        G. J. Ward. Adaptive shadow testing for ray tracing. In Photorealistic Rendering in
+                        Computer Graphics: Proceedings of the Second Eurographics Workshop on
+                        Rendering, pages 11–20. Springer, 1994.
+                    </p>
+                </li>
+
+                <li>
+                    <p id="ref-Moreau">
+                        P. Moreau, M. Pharr, and P. Clarberg. Dynamic many-light sampling for real-time
+                        ray tracing. In High Performance Graphics (Short Papers), pages 21–26, 2019.
+                    </p>
+                </li>
+
+                <li>
+                    <p id="ref-Bitterli">
+                        B. Bitterli, C. Wyman, M. Pharr, P. Shirley, A. Lefohn, and W. Jarosz.
+                        Spatiotemporal reservoir resampling for real-time ray tracing with dynamic direct
+                        lighting. ACM Trans. Graph., 39(4), Aug. 2020.
+                    </p>
+                </li>
+
+                <li>
+                    <p id="ref-Talbot">
+                        J. F. Talbot. Importance resampling for global illumination. Brigham Young
+                        University, 2005.
+                    </p>
+                </li>
+
+                <li>
+                    <p id="ref-CHAO">
+                        M. T. CHAO. A general purpose unequal probability sampling plan. Biometrika,
+                        69(3):653–656, 12 1982.
+                    </p>
+                </li>
+            </ol>
+        </div>
+
+
+    </main>
+
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="media/logo.ico">
+    <link rel="stylesheet" href="path_finding.css">
+    <title>Path-Finding</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html"><h2>sh</h2></a></div>
+        <ul>
+            <li> <a href="https://github.com/shabaazxh">GitHub</a></li>
+            <li> <a href="https://www.youtube.com/@ASH-fk7wl">YouTube</a></li>
+            <li> <a href="photography.html">Photography</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1> Terrain Generation & Path Finding </h1>
+            </div>  
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+
+                <p>
+                    This project was created to experiment with 
+                    terrain generation and path-finding. 
+                    The project can generate a terrain, texture it, 
+                    spawn and cluster assets (k-means), and navigate 
+                    the terrain using the A* path-finding algorithm. The project was created during my undergraduate studies in Computer Science 
+                    on the Advanced Maths & Games AI module.
+                </p>
+                <p> To generate the terrain, a set of verticies are generated using Perlin noise which are used to produce triangles which create 
+                    the terrain. Textures are applied to the terrain and linear interpolation is used to blend between textures.
+                </p>
+                <p> The project uses A* path-finding to navigate the terrain. I experimented with other algoritihms such as:
+                    Breadth-first-search and Dijkstra, but ultimately found A* to be the superior approach. 
+                </p>
+                <p> More details regarding the terrain generation and 
+                    path-finding is discussed in the following report which details 
+                    the full implementation. </p>
+                <iframe src="media/path-finding/Report.pdf" width="100%" height="650px"></iframe>
+            </div>
+        </section>
+    </main>
+
+
+</body>
+</html>

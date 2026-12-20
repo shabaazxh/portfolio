@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="media/logo.ico">
+    <link rel="stylesheet" href="vulkan_renderer.css">
+    <title>ReSTIR</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html"><h2>sh</h2></a></div>
+        <ul>
+            <li> <a href="https://github.com/shabaazxh">GitHub</a></li>
+            <li> <a href="https://www.youtube.com/@ASH-fk7wl">YouTube</a></li>
+            <li> <a href="photography.html">Photography</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1> Vulkan Renderer </h1>
+            </div>  
+        </section>
+
+        <section id="main">
+            <div class="main-content">
+
+                <p>
+                    This is a real-time renderer written using Vulkan and C++. The project was built while studying for my masters as an assessment piece for the Advanced Rendering module.
+                    The project implements a deferred renderer with physically-based shading with the Beckmann normal distribution function, bloom and shadows. It also includes multiple debug views such as:
+                    linear depth, mip-visual, overdraw, overshading, partial-derivative, and mesh density.
+                </p>
+                <figure class="comparison-img">
+                    <img src="media/vulkan_renderer/mip_visual.png" alt="">
+                    <img src="media/vulkan_renderer/mesh_density.png" alt="">
+
+                    <figcaption>
+                        Debug visual exmaples. (Left) mip visual, (Right) mesh density visual to detect thing and problematic geometry.
+                    </figcaption>
+                </figure>
+
+                <p> After hand-in, the renderer was further extended to feature Horizon-Based Ambient Occlusion (HBAO) and Screen-space reflections</p>
+                
+                <figure class="comparison-img">
+                    <img src="media/vulkan_renderer/hbao.PNG" alt="">
+                    <img src="media/vulkan_renderer/SSR.PNG" alt="">
+
+                    <figcaption>
+                        (Left) HBAO. (Right) SSR.
+                    </figcaption>
+                </figure>
+                
+                <p>A full report was written discussing: each render pass, decisions made and implementation details.</p>
+
+                <iframe src="media/vulkan_renderer/Report.pdf" width="100%" height="650px"></iframe>
+                <p class="source-code"> Source code available on&nbsp;<a href="https://github.com/shabaazxh/Vulkan-Renderer">GitHub</a>.</p>
+            </div>
+        </section>
+    </main>
+
+
+</body>
+</html>

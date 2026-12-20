@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="media/logo.ico">
+    <link rel="stylesheet" href="index.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><a href="#"><h2>sh</h2></a></div>
+        <ul>
+            <li> <a href="https://github.com/shabaazxh">GitHub</a></li>
+            <li> <a href="https://www.youtube.com/@ASH-fk7wl">YouTube</a></li>
+            <li> <a href="photography.html">Photography</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section id="home">
+            <div class="home-content">
+                <h1> Shahbaaz </h1>    
+                <p> Portfolio </p>
+            </div>
+        </section>
+
+        <section id="projects">
+
+            <div class="cards">
+                <article class="card">
+                    <header>
+                        <h2> Evaluating Reservoir-based Spatio-Temporal
+Importance Resampling </h2> 
+                    </header>
+                    <img src="media/restir/unbiased_restir.png"/>
+                    <div class="content">
+                        <p> ReSTIR is a breakthrough algorithm in the field of computer graphics, specifically in 
+                            the field of real-time ray-tracing as it significanly reduces the cost of rendering 
+                            many dyanmic light sources in real-time. For my masters thesis, I focused on this breakthrough
+                            algorithm and evaluated both the unbaised and biased variant for real-time rendering.
+                    </p>
+                    </div>
+                    <footer>
+                        <a href="restir.html">Learn more</a>
+                    </footer>
+                </article>
+
+                <article class="card">
+                    <header>
+                        <h2> Wipeout Game Engine </h2> 
+                    </header>
+                    <img src="media/wipeout/ssr.PNG"/>
+                    <div class="content">
+                        <p> Wipeout is a game engine which was developed as part of my masters at the University of Leeds. While I worked 
+                            on various aspects of the engine, I was mainly responsible for the engines renderer, 
+                            implementing: SSAO, SSR, Volumetric Fog, Bloom, Image-Based lighting, Shadows (CSM), 
+                            and Post-Processing (brightness, contrast, saturation). I also experimented with indirect lighting solutions such as 
+                        SSGI and Reflective Shadow Maps. </p>
+                    </div>
+                    <footer>
+                        <a href="wipeout.html">Learn more</a>
+                    </footer>
+                </article>
+
+                <article class="card">
+                    <header>
+                        <h2> Path-Tracer </h2> 
+                    </header>
+                    <img src="media/path-tracer/1.jpg"/>
+                    <div class="content">
+                        <p> A simple path-tracer built while working on my masters thesis to understand the cost of 
+                            path-tracing on the CPU and also to help demonstrate the importance
+                            of importance sampling in my ray-tracing focused thesis. </p>
+                    </div>
+                    <footer>
+                        <a href="path-tracer.html">Learn more</a>
+                    </footer>
+                </article>
+
+
+                <article class="card">
+                    <header>
+                        <h2> Examining SSAO for Real-Time Rendering </h2> 
+                    </header>
+                    <img src="media/bachelors-thesis-project/ssao_display.PNG"/>
+                    <div class="content">
+                        <p> This is my Bachelors thesis which focused on evaluating popular SSAO approaches by implementing
+                            and profiling to uncover their strengths and weaknesses, and to ultimately determine the superior algorithm
+                        which offers both quality and performance.  </p>
+                    </div>
+                    <footer>
+                        <a href="bachelors_project.html">Learn more</a>
+                    </footer>
+                </article>
+
+                <article class="card">
+                    <header>
+                        <h2> Vulkan Renderer </h2> 
+                    </header>
+                    <img src="media/vulkan_renderer/hero.png"/>
+                    <div class="content">
+                        <p> This project was built as part of my masters course, implementing: physically-based shading (GGX), 
+                            Bloom, Shadows, and Debug visuals (linear depth, mip, overdraw, overshading, mesh density). Since it's 
+                        hand-in, I have extended the renderer with HBAO and SSR.</p>
+                    </div>
+                    <footer>
+                        <a href="vulkan_renderer.html">Learn more</a>
+                    </footer>
+                </article>
+
+                <article class="card">
+                    <header>
+                        <h2> Terrain Gen & Path Finding </h2> 
+                    </header>
+                    <img src="media/path-finding/path-finding_thumbnail.PNG"/>
+                    <div class="content">
+                        <p> This project was created to experiment with terrain generation and path-finding. The project can generate a terrain, texture it,
+                            spawn and cluster assets (k-means), and navigate the terrain using the A* path-finding algorithm. </p>
+                    </div>
+                    <footer>
+                        <!-- <a href="path_finding.html">Learn more</a> -->
+                    </footer>
+                </article>
+
+                <article class="card">
+                    <header>
+                        <h2> Mercedes F1 Simulator </h2> 
+                    </header>
+                    <img src="media/home/simulator.PNG"/>
+                    <div class="content">
+                        <p> This is a hypothetical Formula 1 Engineer simulator built in Unity as part of my undergraduate studies as a Computer Science student
+                            in the Advanced Animation module. The goal of the project was to create an application that could be used for training with interactable NPC's with 
+                        advanced animations that were built from combining various different mocap animations. </p>
+                    </div>
+                    <footer>
+                        <!-- <a href="">Learn more</a> -->
+                    </footer>
+                </article>
+
+                <article class="card">
+                    <header>
+                        <h2> Football Game </h2> 
+                    </header>
+                    <img src="media/home/footballgame.png"/>
+                    <div class="content">
+                        <p> This isn't quite Fifa but it's an exciting football game which allows you to shoot a football at the 
+                            targets placed on the wall and score points.
+                            This is a game written in legacy OpenGL featuring: skybox, shooting ball, score/attempts system, 
+                        rendering 3D objects, lighting (ambient, diffuse, specular), textures, keyboard input, UI (rendering 2D projection ontop of 3D). </p>
+                    </div>
+                    <footer>
+                        <a href="https://github.com/shabaazxh/3DFootballGame-OpenGL">Learn more</a>
+                    </footer>
+                </article>
+            </div>
+
+        </section>
+
+
+    </main>
+
+    
+</body>
+</html>
